@@ -27,9 +27,13 @@ Le hub compare chaque fichier téléchargé à son empreinte SHA-256 publiée pa
 
 Stats, parties et boutique Valorant et Fortnite, plus les réglages de ton PC. Existe aussi sur Android et iPhone : [dépôt de Track Anything](https://github.com/jstlexium/track-anything).
 
+<img src="https://raw.githubusercontent.com/jstlexium/track-anything/main/docs/apercu.png" alt="Track Anything sur PC" width="100%">
+
 ### Gamarium
 
-Tous tes jeux PC dans un seul launcher : Steam, Epic, Riot, émulateurs et jeux ajoutés à la main. [Versions de Gamarium](https://github.com/jstlexium/project-lab/releases?q=Gamarium&expanded=true).
+Tous tes jeux PC dans un seul launcher : Steam, Epic, Riot, émulateurs et jeux ajoutés à la main. [Page de Gamarium](https://github.com/jstlexium/gamarium) · [versions](https://github.com/jstlexium/project-lab/releases?q=Gamarium&expanded=true).
+
+<img src="https://raw.githubusercontent.com/jstlexium/gamarium/main/docs/bibliotheque.png" alt="La bibliothèque de Gamarium" width="100%">
 
 ## Compiler
 
