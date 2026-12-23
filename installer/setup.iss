@@ -49,12 +49,23 @@ Filename: "{app}\{#Exe}"; Flags: nowait; Check: WizardSilent
 #endif
 
 [Code]
-// Sans /F : l'application ferme sa fenêtre normalement et garde ses données.
-procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
+// Windows ne sait pas fermer ces applications tout seul (code 5). Sans /F : la fenêtre se ferme normalement
+// et les données sont gardées. Si elle reste ouverte, l'installation s'arrête sans rien changer.
+procedure CloseApp();
 var
   ResultCode: Integer;
 begin
-  if CurUninstallStep <> usUninstall then Exit;
-  Exec(ExpandConstant('{sys}\taskkill.exe'), '/IM {#Exe}', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
-  Sleep(500);
+  if Exec(ExpandConstant('{sys}\taskkill.exe'), '/IM {#Exe}', '', SW_HIDE, ewWaitUntilTerminated, ResultCode) and (ResultCode = 0) then
+    Sleep(2000);
+end;
+
+function PrepareToInstall(var NeedsRestart: Boolean): String;
+begin
+  CloseApp();
+  Result := '';
+end;
+
+procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
+begin
+  if CurUninstallStep = usUninstall then CloseApp();
 end;
