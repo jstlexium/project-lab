@@ -50,11 +50,11 @@ Filename: "{app}\{#Exe}"; Flags: nowait; Check: WizardSilent
 
 [Code]
 // Sans /F : l'application ferme sa fenêtre normalement et garde ses données.
-function InitializeUninstall(): Boolean;
+procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
 var
   ResultCode: Integer;
 begin
+  if CurUninstallStep <> usUninstall then Exit;
   Exec(ExpandConstant('{sys}\taskkill.exe'), '/IM {#Exe}', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
   Sleep(500);
-  Result := True;
 end;
