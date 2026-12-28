@@ -1,9 +1,8 @@
-﻿# Compile Project Lab ou Gamarium, fabrique son installateur (dossier dist), puis publie la release sur GitHub.
+﻿# Compile Project Lab, fabrique son installateur (dossier dist), puis publie la release sur GitHub.
 #   .\publier.ps1 -App Hub -Notes "Titre`n- point 1`n- point 2"
-#   .\publier.ps1 -App Gamarium -Notes "..."
 #   -SansPublier : fabrique seulement l'installateur.
 # Numéro de version : celui du Cargo.toml du projet, à augmenter avant de publier.
-param([Parameter(Mandatory)][ValidateSet('Hub', 'Gamarium')][string]$App, [string]$Notes, [switch]$SansPublier)
+param([Parameter(Mandatory)][ValidateSet('Hub')][string]$App, [string]$Notes, [switch]$SansPublier)
 
 $ErrorActionPreference = 'Stop'
 $repo = 'jstlexium/project-lab'
@@ -11,8 +10,6 @@ $repo = 'jstlexium/project-lab'
 $config = @{
     Hub      = @{ Name = 'Project Lab'; Dir = $PSScriptRoot; Bin = 'project-lab.exe'; Exe = 'ProjectLab.exe'
                   Output = 'ProjectLab-Setup'; Id = 'E41F9C07-68AD-4B32-8D5E-0A9B73C6F215'; Tag = 'v'; Latest = 'true' }
-    Gamarium = @{ Name = 'Gamarium'; Dir = (Join-Path $PSScriptRoot '..\Gamarium'); Bin = 'gamarium.exe'; Exe = 'Gamarium.exe'
-                  Output = 'Gamarium-Setup'; Id = 'B7D2A6F4-3C18-4E5B-9A70-51F0C8E2D964'; Tag = 'gamarium-v'; Latest = 'false' }
 }[$App]
 if (-not $SansPublier -and -not $Notes) { throw 'Notes de version manquantes (-Notes).' }
 

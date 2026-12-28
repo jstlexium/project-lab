@@ -1,4 +1,4 @@
-﻿; Installateur commun à Project Lab et Gamarium (Inno Setup 6). Compilé par publier.ps1, qui passe les /D.
+﻿; Installateur de Project Lab (Inno Setup 6). Compilé par publier.ps1, qui passe les /D.
 #ifndef Source
   #error Lancer publier.ps1
 #endif

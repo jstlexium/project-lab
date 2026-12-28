@@ -184,7 +184,6 @@ impl Hub {
         };
         let entries = vec![
             entry(&APPS[0], include_bytes!("../assets/track-anything.png"))?,
-            entry(&APPS[1], include_bytes!("../assets/gamarium.ico"))?,
             entry(&HUB, include_bytes!("../assets/hub.png"))?,
         ];
         let (sender, receiver) = channel();
@@ -195,11 +194,6 @@ impl Hub {
                     ctx,
                     "fond Track Anything",
                     include_bytes!("../assets/track-anything-fond.jpg"),
-                )?,
-                texture(
-                    ctx,
-                    "fond Gamarium",
-                    include_bytes!("../assets/gamarium-fond.jpg"),
                 )?,
             ],
             discord: texture(ctx, "Discord", include_bytes!("../assets/discord.png"))?,

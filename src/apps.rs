@@ -21,7 +21,7 @@ pub struct App {
     pub exe: &'static str,
 }
 
-pub const APPS: [App; 2] = [
+pub const APPS: [App; 1] = [
     App {
         name: "Track Anything",
         tagline: "Tes stats, tes parties et ta boutique",
@@ -30,15 +30,6 @@ pub const APPS: [App; 2] = [
         asset: "TrackAnything-Setup.exe",
         id: "{6E3B1C52-9A47-4D0B-B8F1-2C7E5D9A4F13}",
         exe: "TrackAnything.exe",
-    },
-    App {
-        name: "Gamarium",
-        tagline: "Tous tes jeux PC dans un seul launcher",
-        description: "Steam, Epic, Riot, émulateurs et jeux ajoutés à la main, chacun avec sa vraie affiche.",
-        repo: HUB.repo,
-        asset: "Gamarium-Setup.exe",
-        id: "{B7D2A6F4-3C18-4E5B-9A70-51F0C8E2D964}",
-        exe: "Gamarium.exe",
     },
 ];
 
@@ -73,7 +64,7 @@ pub struct Asset {
 }
 
 impl Release {
-    /// `v4.4` et `gamarium-v0.1.0` donnent `4.4` et `0.1.0`.
+    /// `v4.4` donne `4.4`.
     pub fn version(&self) -> &str {
         self.tag_name.rsplit('v').next().unwrap_or_default()
     }
@@ -274,7 +265,6 @@ mod tests {
             assets: Vec::new(),
         };
         assert_eq!(release("v4.4").version(), "4.4");
-        assert_eq!(release("gamarium-v0.1.0").version(), "0.1.0");
     }
 
     #[test]

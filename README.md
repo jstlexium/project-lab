@@ -11,7 +11,7 @@
 
 **Project Lab** est le hub qui installe, met à jour et lance nos applications sur PC. Une fois installée, chaque application reste indépendante : tu peux aussi la lancer depuis le menu Démarrer, sans ouvrir le hub.
 
-<img src="docs/hub.png" alt="Le hub ouvert sur la page de Gamarium" width="100%">
+<img src="docs/hub.png" alt="Le hub ouvert sur la page de Track Anything" width="100%">
 
 ## Installation
 
@@ -28,12 +28,6 @@ Le hub compare chaque fichier téléchargé à son empreinte SHA-256 publiée pa
 Stats, parties et boutique Valorant et Fortnite, plus les réglages de ton PC. Existe aussi sur Android et iPhone : [dépôt de Track Anything](https://github.com/jstlexium/track-anything).
 
 <img src="https://raw.githubusercontent.com/jstlexium/track-anything/main/docs/apercu.png" alt="Track Anything sur PC" width="100%">
-
-### Gamarium
-
-Tous tes jeux PC dans un seul launcher : Steam, Epic, Riot, émulateurs et jeux ajoutés à la main. [Page de Gamarium](https://github.com/jstlexium/gamarium) · [versions](https://github.com/jstlexium/project-lab/releases?q=Gamarium&expanded=true).
-
-<img src="https://raw.githubusercontent.com/jstlexium/gamarium/main/docs/bibliotheque.png" alt="La bibliothèque de Gamarium" width="100%">
 
 ## Compiler
 
